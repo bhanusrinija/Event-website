@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management App</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400|Lora" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            background-image: url('images/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            margin: auto;
+            width: 650px;
+            height: 550px;
+            position: relative;
+        }
+
+        .welcome {
+            background: rgba(246, 246, 246, 0.7);  /* Made transparent */
+            width: 650px;
+            height: 415px;
+            position: absolute;
+            top: 25%;
+            border-radius: 5px;
+            box-shadow: 5px 5px 5px rgba(0, 0, 0, .1);
+            backdrop-filter: blur(5px);  /* Added blur effect */
+        }
+
+        .pinkbox {
+            position: absolute;
+            top: -10%;
+            left: 5%;
+            background: rgba(234, 199, 204, 0.8);  /* Made transparent */
+            width: 320px;
+            height: 500px;
+            border-radius: 5px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, .1);
+            transition: all .5s ease-in-out;
+            z-index: 2;
+            backdrop-filter: blur(5px);  /* Added blur effect */
+        }
+        .nodisplay {
+            display: none;
+            transition: all .5s ease;
+        }
+
+        .leftbox, .rightbox {
+            position: absolute;
+            width: 50%;
+            transition: 1s all ease;
+        }
+
+        .leftbox {
+            left: -2%;
+        }
+
+        .rightbox {
+            right: -2%;
+        }
+
+        h1 {
+            font-family: 'Open Sans', sans-serif;
+            text-align: center;
+            margin-top: 95px;
+            text-transform: uppercase;
+            color: #f6f6f6;
+            font-size: 2em;
+            letter-spacing: 8px;
+        }
+
+        .title {
+            font-family: 'Lora', serif;
+            color: #8E9AAF;
+            font-size: 1.8em;
+            line-height: 1.1em;
+            letter-spacing: 3px;
+            text-align: center;
+            font-weight: 300;
+            margin-top: 20%;
+        }
+
+        .desc {
+            margin-top: -8px;
+        }
+
+        .account {
+            margin-top: 45%;
+            font-size: 10px;
+        }
+
+        p {
+            font-family: 'Open Sans', sans-serif;
+            font-size: .7em;
+            letter-spacing: 2px;
+            color: #8E9AAF;
+            text-align: center;
+        }
+
+        span {
+            color: #EAC7CC;
+        }
+
+        .flower {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            top: 46%;
+            left: 29%;
+            opacity: .7;
+        }
+
+        .smaller {
+            width: 90px;
+            height: 100px;
+            top: 48%;
+            left: 38%;
+            opacity: .9;
+        }
+
+        button {
+            padding: 12px;
+            font-family: 'Open Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            border-radius: 10px;
+            margin: auto;
+            outline: none;
+            display: block;
+        }
+
+        button:hover {
+            background: #EAC7CC;
+            color: #f6f6f6;
+            transition: background-color 1s ease-out;
+        }
+
+        .button {
+            margin-top: 3%;
+            background: #f6f6f6;
+            color: #C9A3AA;
+            border: solid 1px #EAC7CC;
+        }
+
+        form {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            padding-top: 7px;
+        }
+
+        .more-padding {
+            padding-top: 35px;
+        }
+
+        .more-padding input {
+            padding: 12px;
+        }
+
+        .more-padding .submit {
+            margin-top: 45px;
+        }
+
+        .submit {
+            margin-top: 25px;
+            padding: 12px;
+            border-color: #C9A3AA;
+        }
+
+        .submit:hover {
+            background: #CBC0D3;
+            border-color: #CBC0D3;
+        }
+
+        input {
+            background: rgba(234, 199, 204, 0.6);  /* Made transparent */
+            width: 65%;
+            color: #C9A3AA;
+            border: none;
+            border-bottom: 1px solid rgba(246, 246, 246, 0.5);
+            padding: 9px;
+            margin: 7px;
+        }
+
+        input::placeholder {
+            color: rgba(246, 246, 246, 1);
+            letter-spacing: 2px;
+            font-size: 1.3em;
+            font-weight: 100;
+        }
+
+        input:focus {
+            background: rgba(234, 199, 204, 0.8);  /* Made transparent */
+            color: #C9A3AA;
+            outline: none;
+            border-bottom: 1.2px solid rgba(201, 163, 170, 0.7);
+            font-size: 1em;
+            transition: .8s all ease;
+        }
+
+        .button {
+            margin-top: 3%;
+            background: rgba(246, 246, 246, 0.7);  /* Made transparent */
+            color: #C9A3AA;
+            border: solid 1px #EAC7CC;
+        }
+
+        button:hover {
+            background: rgba(234, 199, 204, 0.9);  /* Made transparent */
+            color: #f6f6f6;
+            transition: background-color 1s ease-out;
+        }
+
+        .submit:hover {
+            background: rgba(203, 192, 211, 0.9);  /* Made transparent */
+            border-color: #CBC0D3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome">
+            <div class="pinkbox">
+                <div class="signup nodisplay">
+                    <h1>register</h1>
+                    <form id="registerForm" autocomplete="off">
+                        <input type="text" placeholder="username">
+                        <input type="email" placeholder="email">
+                        <input type="password" placeholder="password">
+                        <input type="password" placeholder="confirm password">
+                        <button class="button submit">create account</button>
+                    </form>
+                </div>
+                <div class="signin">
+                    <h1>sign in</h1>
+                    <form id="loginForm" class="more-padding" autocomplete="off">
+                        <input type="text" id="username" placeholder="username">
+                        <input type="password" id="password" placeholder="password">
+                        <div class="checkbox">
+                            <input type="checkbox" id="remember" /><label for="remember">remember me</label>
+                        </div>
+                        <button class="button submit">login</button>
+                    </form>
+                </div>
+            </div>
+            <div class="leftbox">
+                <h2 class="title"><span>PLAN </span>IT<br>RIGHT</h2>
+                <p class="desc">plan your perfect <span>EVENT</span></p>
+                <img class="flower smaller" src="https://image.ibb.co/d5X6pn/1357d638624297b.jpg" alt="1357d638624297b" border="0">
+                <p class="account">have an account?</p>
+                <button class="button" id="signin">login</button>
+            </div>
+            <div class="rightbox">
+                <h2 class="title"><span>PLAN </span>IT<br>RIGHT</h2>
+                <p class="desc">plan your perfect <span>EVENT</span></p>
+                <img class="flower" src="https://preview.ibb.co/jvu2Un/0057c1c1bab51a0.jpg" />
+                <p class="account">don't have an account?</p>
+                <button class="button" id="signup">sign up</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Toggle between signup and signin forms
+            $('#signup').click(function() {
+                $('.pinkbox').css('transform', 'translateX(80%)');
+                $('.signin').addClass('nodisplay');
+                $('.signup').removeClass('nodisplay');
+            });
+
+            $('#signin').click(function() {
+                $('.pinkbox').css('transform', 'translateX(0%)');
+                $('.signup').addClass('nodisplay');
+                $('.signin').removeClass('nodisplay');
+            });
+
+            // Handle login form submission
+            $('#loginForm').on('submit', function(event) {
+                event.preventDefault();
+
+                const username = $('#username').val();
+                const password = $('#password').val();
+
+                // Basic authentication (replace with your actual authentication logic)
+                if (username === "test" && password === "password") {
+                    window.location.href = 'home.html';
+                } else {
+                    alert("Invalid login credentials. Please try again.");
+                }
+            });
+
+            // Handle registration form submission
+            $('#registerForm').on('submit', function(event) {
+                event.preventDefault();
+                alert("Registration functionality to be implemented!");
+            });
+        });
+    </script>
+</body>
+</html>
